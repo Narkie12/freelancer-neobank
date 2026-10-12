@@ -203,7 +203,7 @@ export default function Today({
       <Card delay={330} onClick={() => openDetail("income")}>
         <CardHead icon="chart" tone="green" title="Income" onClick={() => openDetail("income")} />
         <div className="mt-2 flex items-end gap-2">
-          <BigNumber value={money(4820)} size="md" />
+          <BigNumber value={money(txns.filter(x => x.kind === 'in').reduce((acc, x) => acc + x.amount, 0))} size="md" />
           <span className="pb-1 text-[12px] font-medium text-sub">this month</span>
         </div>
         <div className="mt-2.5">
@@ -224,7 +224,7 @@ export default function Today({
         </div>
         <p className="mt-1 text-[12.5px] leading-snug text-sub">
           Months covered if every client went quiet tomorrow. You're{" "}
-          <span className="font-semibold text-ink">32 days</span> from your 180-day floor.
+          <span className="font-semibold text-ink">0 days</span> from your 180-day floor.
         </p>
         <div className="-mx-1 mt-3">
           <AreaLine data={runwaySeries} tone="teal" height={104} />

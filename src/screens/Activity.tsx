@@ -54,7 +54,7 @@ export default function Activity() {
       <Card delay={30}>
         <div className="flex items-center gap-2">
           <MetricIcon glyph="list" tone="indigo" />
-          <span className="text-[13px] font-semibold tracking-tight text-sub">March so far</span>
+          <span className="text-[13px] font-semibold tracking-tight text-sub">This month so far</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3">
           {[

@@ -26,7 +26,7 @@ export function VaultSheet({ vault: incoming, onClose }: { vault: Vault | null; 
 
   const vault = incoming ?? last!;
   const pct = vault.saved / vault.target;
-  const weekly = Math.round((vault.rate / 100) * 4820);
+  const weekly = Math.round((vault.rate / 100) * (vault.target || 1000));
   const remaining = Math.max(vault.target - vault.saved, 0);
   const weeksLeft = weekly > 0 ? Math.ceil(remaining / weekly) : 0;
 
@@ -268,7 +268,7 @@ export function MetricSheet({
                 <BigNumber
                   value={money(
                     p === "Month"
-                      ? [1600, 970, 2400, 4820].reduce((s, x) => s + x, 0)
+                      ? [0, 0, 0, 0].reduce((s, x) => s + x, 0)
                       : monthlyIncome.reduce((s, x) => s + x.v, 0),
                   )}
                   size="md"
@@ -278,7 +278,7 @@ export function MetricSheet({
                   <BarChart
                     data={
                       p === "Month"
-                        ? [1600, 970, 2400, 4820]
+                        ? [0, 0, 0, 0]
                         : monthlyIncome.map((x) => x.v)
                     }
                     labels={
@@ -288,7 +288,7 @@ export function MetricSheet({
                     }
                     tone="green"
                     height={132}
-                    average={p === "Month" ? 2450 : 4268}
+                    average={0}
                   />
                 </div>
               </>
@@ -319,11 +319,11 @@ export function MetricSheet({
           )}
           {kind === "income" && (
             <>
-              <Fact k="Monthly average" v={money(4268)} />
-              <Fact k="Best month" v={`${money(9820)} · Oct`} />
-              <Fact k="Quietest month" v={`${money(1260)} · Dec`} tone="text-h-orange" />
-              <Fact k="Top client share" v="41%" />
-              <Fact k="Set aside before spending" v={money(14260)} tone="text-h-indigo" />
+              <Fact k="Monthly average" v={money(0)} />
+              <Fact k="Best month" v={`${money(0)} · Oct`} />
+              <Fact k="Quietest month" v={`${money(0)} · Dec`} tone="text-h-orange" />
+              <Fact k="Top client share" v="0%" />
+              <Fact k="Set aside before spending" v={money(vaults.reduce((s, v) => s + v.saved, 0))} tone="text-h-indigo" />
             </>
           )}
           {kind === "runway" && (

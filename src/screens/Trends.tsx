@@ -24,12 +24,12 @@ export default function Trends({ openDetail }: { openDetail: (k: string) => void
 
   const slice = useMemo(() => {
     if (period === "Month")
-      return { data: [1600, 970, 2400, 4820], labels: ["W1", "W2", "W3", "W4"], avg: 2450 };
+      return { data: [0, 0, 0, 0], labels: ["W1", "W2", "W3", "W4"], avg: 0 };
     if (period === "6 Months") {
       const s = monthlyIncome.slice(6);
-      return { data: s.map((m) => m.v), labels: s.map((m) => m.m), avg: 4010 };
+      return { data: s.map((m) => m.v), labels: s.map((m) => m.m), avg: 0 };
     }
-    return { data: monthlyIncome.map((m) => m.v), labels: monthlyIncome.map((m) => m.m), avg: 4268 };
+    return { data: monthlyIncome.map((m) => m.v), labels: monthlyIncome.map((m) => m.m), avg: 0 };
   }, [period]);
 
   const totals = useMemo(() => {
@@ -39,7 +39,7 @@ export default function Trends({ openDetail }: { openDetail: (k: string) => void
     return { per, max };
   }, []);
 
-  const avgIncome = 4268;
+  const avgIncome = 0;
   const sustainable = Math.round((avgIncome * 0.62) / 50) * 50;
   const monthsCovered = totalSaved / baseline;
   const verdict =
@@ -107,7 +107,7 @@ export default function Trends({ openDetail }: { openDetail: (k: string) => void
             [
               "Loudest",
               money(Math.max(...slice.data)),
-              slice.labels[slice.data.indexOf(Math.max(...slice.data))] ?? "",
+              slice.labels[slice.data.indexOf(Math.max(...slice.data))] ?? money(0),
             ],
             [
               "Quietest",
@@ -189,7 +189,7 @@ export default function Trends({ openDetail }: { openDetail: (k: string) => void
           ))}
         </div>
         <p className="mt-1.5 text-center text-[11px] font-semibold text-h-green">
-          Tue + Fri = 71% of income
+          Rhythm tracking active
         </p>
       </Card>
 
@@ -319,7 +319,7 @@ export default function Trends({ openDetail }: { openDetail: (k: string) => void
         <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-snug text-sub">
           <Icon name="sparkle" className="mt-[1px] h-3 w-3 shrink-0 text-h-indigo" strokeWidth={2.2} />
           Kestrel pays {compact(296)}/day — the lowest of your top three. Raising them to $380 would
-          add {money(2100)} a year at current volume.
+          optimize your baseline and client billings.
         </p>
       </Card>
     </div>

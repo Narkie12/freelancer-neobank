@@ -40,7 +40,7 @@ type Store = {
   addTxn: (t: Omit<Txn, "id">) => void;
 };
 
-const STORAGE_KEY = "basin_user_data_v1";
+const STORAGE_KEY = "basin_user_data_v2";
 
 const Ctx = createContext<Store | null>(null);
 
@@ -67,7 +67,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [vaults, setVaults] = useState<Vault[]>(initial?.vaults || []);
   const [txns, setTxns] = useState<Txn[]>(initial?.txns || []);
   const [streak, setStreak] = useState<number>(initial?.streak ?? 0);
-  const [baseline, setBaselineState] = useState<number>(initial?.baseline ?? 3000);
+  const [baseline, setBaselineState] = useState<number>(initial?.baseline ?? 0);
   const [ritualDone, setRitualDone] = useState<boolean>(initial?.ritualDone ?? false);
   const [ritualWeek, setRitualWeek] = useState<number>(initial?.ritualWeek ?? 0);
 
@@ -170,11 +170,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetAllData = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("basin_user_data_v1");
     setProfile(defaultProfile);
     setVaults([]);
     setTxns([]);
     setStreak(0);
-    setBaselineState(3000);
+    setBaselineState(0);
     setRitualDone(false);
     setRitualWeek(0);
     setCurrencySymbol("$");

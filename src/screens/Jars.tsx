@@ -41,7 +41,7 @@ export default function Jars({
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            ["Swept", money(14260), "this year"],
+            ["Swept", money(totalSaved), "this year"],
             ["Jars full", `${vaults.filter((v) => v.saved >= v.target).length} of ${vaults.length}`, "at target"],
             ["Auto-split", `${totalRate}%`, "of income"],
           ].map(([a, b, c]) => (
