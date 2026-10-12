@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
+    sans-serif;
+
+  --color-h-blue: #007aff;
+  --color-h-green: #34c759;
+  --color-h-mint: #00c7be;
+  --color-h-teal: #30b0c7;
+  --color-h-orange: #ff9500;
+  --color-h-pink: #ff2d55;
+  --color-h-purple: #af52de;
+  --color-h-indigo: #5856d6;
+  --color-h-yellow: #ffcc00;
+  --color-h-red: #ff3b30;
+
+  --color-grouped: #f2f2f7;
+  --color-card: #ffffff;
+  --color-sep: #e6e6eb;
+  --color-ink: #1c1c1e;
+  --color-sub: #86868b;
+  --color-sub2: #aeaeb2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #0a0d18;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.press {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+.press:active {
+  transform: scale(0.965);
+  opacity: 0.85;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: riseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade {
+  animation: fadeIn 260ms ease both;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(102%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-up {
+  animation: sheetUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: popIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: var(--len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw {
+  stroke-dasharray: var(--len, 1200);
+  animation: drawLine 1100ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleY(0.02);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.grow {
+  transform-origin: bottom;
+  animation: growBar 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes coinFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.7) rotate(-12deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(58px) scale(1) rotate(16deg);
+  }
+}
+.coin {
+  animation: coinFall 1100ms cubic-bezier(0.36, 0, 0.66, -0.3) infinite;
+}
+
+@keyframes confetti {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 40px), -190px, 0) rotate(var(--rot, 360deg));
+  }
+}
+.confetti {
+  animation: confetti 1500ms cubic-bezier(0.22, 0.6, 0.3, 1) both;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.breathe {
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -180% 0;
+  }
+  to {
+    background-position: 180% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
