@@ -31,7 +31,7 @@ export default function Today({
   openDetail: (k: string) => void;
   go: (t: TabKey) => void;
 }) {
-  const { vaults, streak, ritualDone, totalSaved, runwayDays, txns } = useStore();
+  const { vaults, streak, ritualDone, totalSaved, runwayDays, txns, baseline } = useStore();
 
   const weekGoal = Math.round(baseline * 0.4);
   const swept = ritualDone ? Math.round(baseline * 0.45) : 0;
